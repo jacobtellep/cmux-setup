@@ -1,0 +1,43 @@
+# --- Ghostty / cmux config (macOS) ---
+# cmux reads this file automatically.
+# Location: ~/Library/Application Support/com.mitchellh.ghostty/config
+#       or: ~/.config/ghostty/config
+
+# Colors
+background = #102a27
+background-opacity = 0.90
+minimum-contrast = 3
+bold-is-bright = true
+
+# Cursor
+cursor-style = block
+
+# Fonts (fallbacks, first available is used)
+font-family = "JetBrainsMono Nerd Font"
+font-family = "JetBrains Mono"
+font-family = "Iosevka"
+font-family = "SF Mono"
+font-family = "Menlo"
+font-size = 20
+
+# Keybindings: Cmd+Option+Left/Right to switch tabs
+keybind = super+alt+left=previous_tab
+keybind = super+alt+right=next_tab
+
+# Disable default Cmd+Number tab switching (cmux uses Cmd+1-8 for workspaces)
+keybind = super+one=unbind
+keybind = super+two=unbind
+keybind = super+three=unbind
+keybind = super+four=unbind
+keybind = super+five=unbind
+keybind = super+six=unbind
+keybind = super+seven=unbind
+keybind = super+eight=unbind
+keybind = super+nine=unbind
+keybind = super+zero=unbind
+
+keybind = shift+enter=text:\x1b\r
+
+# Split pane styling
+unfocused-split-opacity = 0.85
+split-divider-color = #1a3d39

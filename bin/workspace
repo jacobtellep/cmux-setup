@@ -1,0 +1,74 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Usage: workspace [/path/to/project]
+# Creates a Conductor-style layout in cmux:
+#   - Main pane: Claude Code (left, ~60% width)
+#   - Top-right: lazygit (diff panel, ~40% width)
+#   - Bottom-right: dev server terminal
+
+PROJECT_DIR="${1:-$(pwd)}"
+PROJECT_DIR="$(cd "$PROJECT_DIR" && pwd)"  # resolve to absolute path
+PROJECT_NAME="$(basename "$PROJECT_DIR")"
+
+if [ ! -d "$PROJECT_DIR" ]; then
+  echo "Error: Directory '$PROJECT_DIR' does not exist."
+  exit 1
+fi
+
+# Ensure cmux is running
+if ! pgrep -x "cmux" > /dev/null; then
+  open -a cmux
+  sleep 2  # wait for cmux to initialize
+fi
+
+osascript <<EOF
+tell application "cmux"
+  activate
+  delay 0.5
+
+  tell application "System Events"
+    tell process "cmux"
+      -- Create new workspace (Cmd+N)
+      keystroke "n" using command down
+      delay 0.5
+
+      -- Navigate to project directory in main pane
+      keystroke "cd ${PROJECT_DIR}"
+      key code 36  -- Enter
+      delay 0.3
+
+      -- Split right for the right column (Cmd+D)
+      keystroke "d" using command down
+      delay 0.3
+
+      -- Right pane: launch lazygit in project directory
+      keystroke "cd ${PROJECT_DIR} && lazygit"
+      key code 36  -- Enter
+      delay 0.3
+
+      -- Split down in the right pane (Cmd+Shift+D) — creates bottom-right terminal
+      keystroke "D" using {command down, shift down}
+      delay 0.3
+
+      -- Bottom-right pane: navigate to project directory
+      keystroke "cd ${PROJECT_DIR}"
+      key code 36  -- Enter
+      delay 0.3
+
+      -- Navigate back to the main (left) pane (Option+Cmd+Left)
+      key code 123 using {option down, command down}
+      delay 0.2
+
+    end tell
+  end tell
+end tell
+EOF
+
+echo ""
+echo "Workspace '$PROJECT_NAME' created."
+echo "  Left:         Main terminal (cd $PROJECT_DIR)"
+echo "  Top-right:    lazygit"
+echo "  Bottom-right: Dev server terminal"
+echo ""
+echo "Tip: Start Claude Code in the main pane with: claude"

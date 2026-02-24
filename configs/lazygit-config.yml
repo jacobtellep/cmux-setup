@@ -1,0 +1,37 @@
+gui:
+  # Dark theme matching Ghostty background
+  theme:
+    activeBorderColor:
+      - green
+      - bold
+    inactiveBorderColor:
+      - white
+    selectedLineBgColor:
+      - "#1a3d39"
+    cherryPickedCommitBgColor:
+      - "#1a3d39"
+    cherryPickedCommitFgColor:
+      - cyan
+  # Show both uncommitted and committed sections (like Conductor)
+  showFileTree: true
+  showListFooter: false
+  showRandomTip: false
+  showCommandLog: false
+  showBottomLine: false
+  nerdFontsVersion: "3"
+  # Compact to maximize diff visibility in narrow pane
+  sidePanelWidth: 0.25
+  expandFocusedSidePanel: true
+  mainPanelSplitMode: "flexible"
+
+git:
+  paging:
+    colorArg: always
+    # Use delta for pretty diffs (matches Conductor's diff styling)
+    pager: delta --dark --paging=never --line-numbers --hyperlinks
+  # Auto-refresh to catch changes from Claude Code
+  autoRefresh: true
+  autoFetch: true
+
+# Start on the Files panel (shows uncommitted changes first, like Conductor)
+startupPopupVersion: 1

@@ -1,0 +1,22 @@
+# Delta pager configuration for git
+# Append these sections to your ~/.gitconfig
+# (or include via [include] path = ~/.gitconfig-delta)
+
+[core]
+  pager = delta
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  navigate = true
+  dark = true
+  line-numbers = true
+  side-by-side = false
+  hyperlinks = true
+
+[merge]
+  conflictstyle = diff3
+
+[diff]
+  colorMoved = default
